@@ -5,9 +5,11 @@ const movieGrid = document.getElementById('movie-grid');
 
 export const showSearchResults = (query, results) => {
   clearElement(movieGrid);
+  const existingHeader = document.querySelector('.search-results-header');
+  if (existingHeader) existingHeader.remove();
 
   const resultsHeader = document.createElement('div');
-  resultsHeader.className = 'mb-8';
+  resultsHeader.className = 'search-results-header mb-8';
 
   const backToHome = document.createElement('button');
   backToHome.innerHTML = '← Back to Home';

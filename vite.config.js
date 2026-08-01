@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: '/finalProjectWDD330/',
+  base: '/movieProject/',
   server: {
     port: 3000,
     open: true,

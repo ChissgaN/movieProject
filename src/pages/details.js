@@ -1,4 +1,4 @@
-import { getMovieTrailers, searchYouTubeTrailer } from '../scripts/api.js';
+import { getMovieTrailers, getTVTrailers, searchYouTubeTrailer } from '../scripts/api.js';
 import { clearElement } from '../scripts/utils.js';
 
 const detailsContainer = document.getElementById('main') || document.body;
@@ -28,7 +28,9 @@ export const showTrailerPlayer = async (movie) => {
   let videoId = null;
 
   try {
-    const trailers = await getMovieTrailers(movie.id);
+    const trailers = movie.media_type === 'tv'
+      ? await getTVTrailers(movie.id)
+      : await getMovieTrailers(movie.id);
     if (trailers && trailers.length > 0) {
       videoId = trailers[0].key;
       trailerFound = true;

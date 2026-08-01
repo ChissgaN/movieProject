@@ -68,6 +68,23 @@ export const getMovieTrailers = async (movieId) => {
   }
 };
 
+export const getTVTrailers = async (tvId) => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/tv/${tvId}/videos?api_key=${API_KEY}&language=en-US`
+    );
+    if (!response.ok) throw new Error('Error fetching TV trailers');
+    const data = await response.json();
+    return data.results.filter(
+      (video) =>
+        (video.type === 'Trailer' || video.type === 'Teaser') &&
+        video.site === 'YouTube'
+    );
+  } catch (error) {
+    return [];
+  }
+};
+
 export const searchYouTubeTrailer = async (query) => {
   try {
     const YOUTUBE_API_KEY = YOUTUBE_CONFIG.API_KEY;
