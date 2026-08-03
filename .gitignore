@@ -7,7 +7,7 @@ yarn.lock
 *.md
 
 # Build output
-# dist/  (Included for GitHub Pages deployment)
+# dist/  (Incluido para GitHub Pages deployment)
 build/
 
 # IDE

@@ -7,6 +7,7 @@ import { showSearchResults } from './search.js';
 const movieGrid = document.getElementById('movie-grid');
 const searchContainer = document.getElementById('search-container');
 
+// Render movies to grid
 const renderMovies = (movies) => {
   clearElement(movieGrid);
   if (movies.length === 0) {
@@ -21,10 +22,12 @@ const renderMovies = (movies) => {
   });
 };
 
+// Handle search query
 const handleSearch = async (query) => {
   showLoading(movieGrid);
   try {
     const data = await searchMovies(query);
+    // Filter valid results with poster
     const validResults = data.results.filter((movie) => movie.poster_path);
     showSearchResults(query, validResults);
   } catch (error) {
@@ -32,6 +35,7 @@ const handleSearch = async (query) => {
   }
 };
 
+// Load initial popular movies
 const loadInitialMovies = async () => {
   showLoading(movieGrid);
   try {

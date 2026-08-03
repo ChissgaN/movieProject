@@ -1,3 +1,4 @@
+// Utility functions
 export const debounce = (func, delay = 300) => {
   let timeoutId;
   return (...args) => {
@@ -6,22 +7,26 @@ export const debounce = (func, delay = 300) => {
   };
 };
 
+
 export const formatDate = (dateString) => {
   if (!dateString) return 'Unknown date';
   const options = { year: 'numeric', month: 'long', day: 'numeric' };
   return new Date(dateString).toLocaleDateString('en-US', options);
 };
 
+
 export const truncateText = (text, length = 100) => {
   if (!text) return '';
   return text.length > length ? text.substring(0, length) + '...' : text;
 };
+
 
 export const clearElement = (element) => {
   if (element) {
     element.innerHTML = '';
   }
 };
+
 
 export const showLoading = (element) => {
   element.innerHTML = `
@@ -30,6 +35,7 @@ export const showLoading = (element) => {
     </div>
   `;
 };
+
 
 export const showError = (element, message) => {
   element.innerHTML = `

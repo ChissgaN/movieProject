@@ -1,6 +1,7 @@
 import { MovieDetailsModal } from './MovieDetailsModal.js';
 import { showTrailerPlayer } from '../pages/details.js';
 
+// Movie card component
 export const MovieCard = (movie) => {
   const posterPath = movie.poster_path
     ? `https://image.tmdb.org/t/p/w342${movie.poster_path}`

@@ -1,3 +1,4 @@
+// Search bar component
 export const SearchBar = (onSearch) => {
   const container = document.createElement('div');
   container.className = 'w-full max-w-2xl mx-auto';

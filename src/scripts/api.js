@@ -1,8 +1,9 @@
+// API requests to TMDB
 import { TMDB_CONFIG, YOUTUBE_CONFIG } from './config.js';
 
 const API_BASE_URL = TMDB_CONFIG.BASE_URL;
 const API_KEY = TMDB_CONFIG.API_KEY;
-
+// Fetch popular movies
 export const getPopularMovies = async (page = 1) => {
   try {
     const response = await fetch(
@@ -15,6 +16,7 @@ export const getPopularMovies = async (page = 1) => {
   }
 };
 
+// Search movies and shows by query
 export const searchMovies = async (query, page = 1) => {
   try {
     const response = await fetch(
@@ -27,6 +29,7 @@ export const searchMovies = async (query, page = 1) => {
   }
 };
 
+// Fetch popular TV shows
 export const getPopularTVShows = async (page = 1) => {
   try {
     const response = await fetch(
@@ -39,6 +42,7 @@ export const getPopularTVShows = async (page = 1) => {
   }
 };
 
+// Get full movie details with videos
 export const getMovieDetails = async (movieId) => {
   try {
     const response = await fetch(
@@ -51,6 +55,7 @@ export const getMovieDetails = async (movieId) => {
   }
 };
 
+// Get movie trailers
 export const getMovieTrailers = async (movieId) => {
   try {
     const response = await fetch(
@@ -58,6 +63,7 @@ export const getMovieTrailers = async (movieId) => {
     );
     if (!response.ok) throw new Error('Error fetching trailers');
     const data = await response.json();
+    // Filter for Trailer and Teaser type videos from YouTube
     return data.results.filter(
       (video) =>
         (video.type === 'Trailer' || video.type === 'Teaser') &&
@@ -68,31 +74,13 @@ export const getMovieTrailers = async (movieId) => {
   }
 };
 
-export const getTVTrailers = async (tvId) => {
-  try {
-    const response = await fetch(
-      `${API_BASE_URL}/tv/${tvId}/videos?api_key=${API_KEY}&language=en-US`
-    );
-    if (!response.ok) throw new Error('Error fetching TV trailers');
-    const data = await response.json();
-    return data.results.filter(
-      (video) =>
-        (video.type === 'Trailer' || video.type === 'Teaser') &&
-        video.site === 'YouTube'
-    );
-  } catch (error) {
-    return [];
-  }
-};
-
+// Search trailers on YouTube
 export const searchYouTubeTrailer = async (query) => {
   try {
     const YOUTUBE_API_KEY = YOUTUBE_CONFIG.API_KEY;
     const searchQuery = `${query} official trailer`;
     const response = await fetch(
-      `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(
-        searchQuery
-      )}&type=video&maxResults=1&key=${YOUTUBE_API_KEY}`
+      `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${encodeURIComponent(searchQuery)}&type=video&maxResults=1&key=${YOUTUBE_API_KEY}`
     );
     if (!response.ok) throw new Error('Error searching YouTube');
     const data = await response.json();

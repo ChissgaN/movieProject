@@ -1,3 +1,4 @@
+// TMDB API Configuration loaded from .env
 export const TMDB_CONFIG = {
   API_KEY: import.meta.env.VITE_TMDB_API_KEY,
   BASE_URL: 'https://api.themoviedb.org/3',
@@ -9,6 +10,7 @@ export const TMDB_CONFIG = {
   },
 };
 
+// YouTube API Configuration loaded from .env
 export const YOUTUBE_CONFIG = {
   API_KEY: import.meta.env.VITE_YOUTUBE_API_KEY,
   BASE_URL: 'https://www.googleapis.com/youtube/v3',

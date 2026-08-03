@@ -2,14 +2,16 @@ import { MovieCard } from '../components/MovieCard.js';
 import { clearElement, showError } from '../scripts/utils.js';
 
 const movieGrid = document.getElementById('movie-grid');
+const searchContainer = document.getElementById('search-container');
 
+// Display search results page
 export const showSearchResults = (query, results) => {
+  // Clear grid
   clearElement(movieGrid);
-  const existingHeader = document.querySelector('.search-results-header');
-  if (existingHeader) existingHeader.remove();
 
+  // Create search results header
   const resultsHeader = document.createElement('div');
-  resultsHeader.className = 'search-results-header mb-8';
+  resultsHeader.className = 'mb-8';
 
   const backToHome = document.createElement('button');
   backToHome.innerHTML = '← Back to Home';
@@ -28,8 +30,10 @@ export const showSearchResults = (query, results) => {
   resultsHeader.appendChild(title);
   resultsHeader.appendChild(resultCount);
 
+  // Insert header at the beginning of the grid section
   movieGrid.parentElement.insertBefore(resultsHeader, movieGrid);
 
+  // Display results
   if (results.length === 0) {
     showError(movieGrid, `No movies or shows found for "${query}"`);
     return;

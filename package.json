@@ -1,7 +1,7 @@
 {
-  "name": "movie-project",
+  "name": "movie-tv-explorer",
   "version": "1.0.0",
-  "description": "Movie & TV Explorer project built for W04/W05 work.",
+  "description": "Modern web application to explore movies and TV shows",
   "main": "src/scripts/main.js",
   "type": "module",
   "scripts": {
@@ -16,7 +16,8 @@
   "keywords": [
     "movies",
     "tv",
-    "explorer"
+    "explorer",
+    "tmdb"
   ],
   "author": "",
   "license": "MIT",
